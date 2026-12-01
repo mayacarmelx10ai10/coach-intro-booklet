@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חוברת למאמן - פגישת הכרות</title>
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" crossorigin="anonymous">
+<style>
+:root{--bg:#FAF8F4;--hair:#E4DFD3;--sand:#EFE9DC;--sand-2:#F4F0E7;--ink:#14161B;--mute:#5E5A52;--violet-s:#DDD3FF;--sky-s:#E3ECFF;--green:#2E9E57}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Alef,sans-serif}
+i[class^="ri-"]{font-family:remixicon!important}
+body{background:var(--bg);color:var(--ink);line-height:1.6;font-size:18px;padding-top:62px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 90px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,248,244,.98);backdrop-filter:blur(8px)}
+nav .in{max-width:760px;margin:0 auto;display:flex;gap:4px;padding:10px 20px 8px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--mute);font-size:15px;padding:6px 14px 6px 12px;border-radius:99px;cursor:pointer}
+nav button b{width:22px;height:22px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:12px}
+nav button.on{background:var(--ink);color:#fff;font-weight:700}
+nav button.on b{background:#fff;color:var(--ink)}
+.page{scroll-margin-top:64px;padding-top:6px}
+section{background:#fff;border-radius:28px;padding:26px 22px;margin-top:16px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+section.psec{margin-top:22px}
+h1{font-size:34px;line-height:1.25}h2{font-size:26px;margin-bottom:4px;line-height:1.3}
+.ph{font-size:30px;margin:34px 4px 0}
+.sub{color:var(--mute);font-size:17px;margin-bottom:14px}
+.sub.small{margin:8px 0 0;font-size:15px}
+label,.lb{display:block;font-size:16px;color:var(--mute);margin:0 2px 4px}
+input,textarea,select{width:100%;border:1px solid var(--hair);border-radius:14px;padding:10px 14px;font-size:18px;background:#fff;color:var(--ink);outline:2px solid transparent}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-inline-end:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314161B' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 14px center}
+input:focus,textarea:focus,select:focus{outline-color:var(--ink)}
+textarea{min-height:120px;resize:vertical;overflow:hidden}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.field{margin-top:16px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--hair);border-radius:999px;padding:3px;background:#fff}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.modebox{padding:16px 18px;background:var(--sand-2);border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modebox .lb{margin:0;font-weight:700;color:var(--ink)}
+.names{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.solo .only2{display:none!important}
+.addbtn{background:var(--ink);border:0;border-radius:999px;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center;padding:9px 18px 9px 14px;margin-top:12px}
+.addbtn i{font-size:22px}
+.bigbtn{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;margin-top:22px;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700;background:var(--ink);color:#fff;cursor:pointer}
+.bigbtn.ghost{background:var(--sand-2);color:var(--ink);border:1px solid var(--hair)}
+.person{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;margin:0 0 14px}
+.n{width:34px;height:34px;border-radius:50%;background:var(--violet-s);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.p2 .n{background:var(--sky-s)}
+.qcard{background:#fff;border-radius:28px;margin-top:16px;box-shadow:0 6px 20px rgba(0,0,0,.05);overflow:hidden;break-inside:avoid}
+.qhead{background:var(--ink);color:#fff;padding:18px 22px;display:flex;gap:14px;align-items:center}
+.qhead .qn{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.qhead b{font-size:26px;line-height:1.3}
+.qbody{padding:18px 22px 22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.solo .qbody,.qbody.one{grid-template-columns:1fr}
+.qbody .who{font-weight:700;font-size:17px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.qbody .who .n{width:26px;height:26px;font-size:14px}
+.qbody textarea{min-height:150px}
+.goalrow{display:flex;gap:8px;align-items:center}
+.goalrow .n{width:28px;height:28px;font-size:14px;background:var(--sand)}
+.rec{background:var(--ink);color:#fff;border-radius:28px;padding:22px;margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.rec .ic{width:52px;height:52px;border-radius:16px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:28px;flex:none}
+.rec .tx{flex:1;min-width:200px}.rec b{display:block;font-size:20px}.rec span{opacity:.75;font-size:16px}
+.rec button{border:0;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700;background:#fff;color:var(--ink)}
+.save{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.save::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.kgrid{display:grid;grid-template-columns:1.4fr .6fr .8fr 1.1fr;gap:8px;margin-top:8px}
+.solo .kgrid{grid-template-columns:1.4fr .6fr .8fr}
+.kgrid.kh{font-size:15px;color:var(--mute);margin-top:0}
+@media(max-width:560px){.names,.grid,.qbody{grid-template-columns:1fr}}
+@media print{
+  @page{margin:14mm}
+  body{padding-top:0;background:#fff}
+  nav,.noprint{display:none!important}
+  .wrap{max-width:none;padding:0}
+  section,.qcard{box-shadow:none;border:1px solid var(--hair)}
+  textarea{resize:none}
+  .page{break-before:page}.page:first-of-type{break-before:auto}
+}
+</style>
+</head>
+<body>
+<nav><div class="in" id="tabs"></div></nav>
+
+<div class="wrap" id="app">
+
+<div class="page" id="p1">
+<section>
+  <h1>פגישת היכרות</h1>
+  <p class="sub">חוברת למאמן · <span class="save" id="saved">נשמר במכשיר</span></p>
+  <div class="modebox">
+    <span class="lb">מי בפגישה?</span>
+    <div class="seg" id="mode" data-f="mode"><button data-v="solo">לבד</button><button data-v="couple" class="on">זוג</button></div>
+  </div>
+  <div class="names">
+    <div><label>שם ראשון</label><input id="nm1" data-f="nm1"></div>
+    <div class="only2"><label>שם שני</label><input id="nm2" data-f="nm2"></div>
+    <div class="only2"><label>מי זה בשבילך?</label><select data-f="rel"><option>בן זוג</option><option>בת זוג</option><option>שותף/ה</option><option>אחר</option></select></div>
+  </div>
+  <p class="sub small">השמות שתכתבי כאן יופיעו אוטומטית בכל החוברת.</p>
+  <div class="field"><label>תאריך הפגישה</label><input data-f="date" type="date" style="max-width:220px"></div>
+</section>
+
+<div class="rec noprint">
+  <div class="ic"><i class="ri-mic-fill"></i></div>
+  <div class="tx"><b>העלאת הקלטה</b><span>בקרוב: מעלים הקלטה וה-AI ממלא את החוברת, ואת מאשרת.</span></div>
+  <button disabled style="opacity:.5;cursor:default">בקרוב</button>
+</div>
+
+<div id="details"></div>
+
+<section id="kidsSec">
+  <h2>ילדים</h2>
+  <p class="sub">בכל שורה מסמנים של מי הילד. מתאים גם לנישואים שניים.</p>
+  <div class="kgrid kh"><div>שם</div><div>גיל</div><div>בן / בת</div><div class="only2">של מי</div></div>
+  <div id="kids"></div>
+  <button class="addbtn noprint" id="addKid"><i class="ri-add-circle-fill"></i>הוספת ילד</button>
+  <div class="field"><label>הערות על הילדים</label><textarea data-f="kidsnote" style="min-height:80px"></textarea></div>
+</section>
+</div>
+
+<div class="page" id="p2"><h2 class="ph">רקע</h2><div id="bgQs"></div></div>
+
+<div class="page" id="p3"><h2 class="ph">מטרות וציפיות</h2><div id="goals"></div><div id="expect"></div></div>
+
+<div class="page" id="p4"><h2 class="ph">סיכום המפגש</h2><div id="sumQs"></div>
+  <div class="qcard"><div class="qhead"><span class="qn"><i class="ri-edit-2-fill" style="font-size:20px"></i></span><b>סיכום המפגש על ידי המאמן</b></div>
+    <div class="qbody one"><textarea data-f="coach" style="min-height:160px"></textarea></div></div>
+  <button class="bigbtn noprint" id="pdf"><i class="ri-file-pdf-2-fill"></i>ייצוא ל-PDF</button>
+  <button class="bigbtn ghost noprint" id="newMeeting"><i class="ri-add-circle-fill"></i>פגישה חדשה</button>
+</div>
+
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app'), KEY='coach-intro-meeting-v1';
+
+/* ---------- בניית הטופס ---------- */
+$('#tabs').innerHTML=['פרטים','רקע','מטרות וציפיות','סיכום'].map((t,i)=>`<button data-go="${i+1}"><b>${i+1}</b>${t}</button>`).join('');
+
+const seg=(f,opts,on)=>`<div class="seg" data-f="${f}">${opts.map(o=>`<button data-v="${o}" class="${o===on?'on':''}">${o}</button>`).join('')}</div>`;
+const person=k=>`<section class="psec p${k}">
+  <div class="person"><span class="n">${k}</span><span class="nm${k}"></span></div>
+  <div class="grid">
+    <div><label>שם משפחה</label><input data-f="p${k}_last"></div>
+    <div><label>גיל / תאריך לידה</label><input data-f="p${k}_age"></div>
+    <div><label>טלפון</label><input data-f="p${k}_tel" inputmode="tel"></div>
+    <div><label>מייל</label><input data-f="p${k}_mail" inputmode="email"></div>
+  </div>
+  <div class="field"><label>כתובת מגורים</label><input data-f="p${k}_addr"></div>
+  <div class="field"><div class="lb">תעסוקה</div>${seg(`p${k}_job`,['שכיר','עצמאי','שכיר ועצמאי','לא עובד'])}</div>
+  <div class="grid field"><div><label>שם המעסיק / העסק</label><input data-f="p${k}_emp"></div><div><label>תחום העיסוק</label><input data-f="p${k}_field"></div></div>
+  <div class="field"><div class="lb">דירה</div>${seg(`p${k}_home`,['בעלות','שכירות','אחר'])}
+    <input style="margin-top:10px" placeholder="הערות על הדירה" data-f="p${k}_homenote"></div>
+  <div class="field"><div class="lb">מצב משפחתי</div>${seg(`p${k}_fam`,['נשוי','רווק','גרוש','אלמן','פרוד'])}
+    <input style="margin-top:10px" placeholder="הערות על מצב משפחתי" data-f="p${k}_famnote"></div>
+</section>`;
+$('#details').innerHTML=person(1)+`<div class="only2">${person(2)}</div>`;
+
+const who=(k,f)=>`<div><div class="who"><span class="n">${k}</span><span class="nm${k}"></span></div><textarea data-f="${f}_${k}"></textarea></div>`;
+const qcard=(n,q,f)=>`<div class="qcard"><div class="qhead"><span class="qn">${n}</span><b>${q}</b></div><div class="qbody">${who(1,f)}<div class="only2">${who(2,f)}</div></div></div>`;
+$('#bgQs').innerHTML=['ספרו לי על עצמכם.','מה מביא אתכם לכאן היום?','ספרו לי על ההתנהלות הכלכלית שלכם.','מה תרצו להשיג בעוד 5, 10, 15 שנה?','האם הייתם עושים משהו אחרת בדיעבד?']
+  .map((q,i)=>qcard(i+1,q,'bg'+(i+1))).join('');
+$('#sumQs').innerHTML=['איך היה לכם המפגש?','מה למדתם על עצמכם?'].map((q,i)=>qcard(i+1,q,'sum'+(i+1))).join('');
+
+const head=(n,html)=>`<div class="qhead"><span class="qn">${n}</span><b>${html}</b></div>`;
+const goalCard=k=>`<div class="qcard" data-goals="${k}">${head(k,`המטרות של <span class="nm${k}"></span> מהתהליך`)}
+  <div class="qbody one"><div class="goalrows"></div><div><button class="addbtn noprint" data-addgoal="${k}" style="margin-top:0"><i class="ri-add-circle-fill"></i>הוספת מטרה</button></div></div></div>`;
+$('#goals').innerHTML=goalCard(1)+`<div class="only2">${goalCard(2)}</div>`;
+const expCard=k=>`<div class="qcard">${head(k,`הציפיות של <span class="nm${k}"></span> מהתהליך`)}<div class="qbody one"><textarea data-f="exp_${k}"></textarea></div></div>`;
+$('#expect').innerHTML=expCard(1)+`<div class="only2">${expCard(2)}</div>`;
+
+/* ---------- שורות דינמיות ---------- */
+function goalRow(k,v){
+  const box=$(`[data-goals="${k}"] .goalrows`), n=box.children.length+1;
+  const d=document.createElement('div'); d.className='goalrow'; d.style.marginBottom='8px';
+  d.innerHTML=`<span class="n">${n}</span><input placeholder="מטרה">`;
+  d.querySelector('input').value=v||''; box.appendChild(d);
+}
+function kidRow(v){
+  v=v||{};
+  const d=document.createElement('div'); d.className='kgrid';
+  d.innerHTML=`<input class="kn" placeholder="שם"><input class="ka" placeholder="גיל" inputmode="numeric">
+  <select class="kg"><option value="">בחירה</option><option>בן</option><option>בת</option></select>
+  <select class="kw only2"></select>`;
+  d.querySelector('.kn').value=v.n||''; d.querySelector('.ka').value=v.a||''; d.querySelector('.kg').value=v.g||'';
+  $('#kids').appendChild(d); names(); d.querySelector('.kw').selectedIndex=+v.w||0;
+}
+
+/* ---------- שמות חיים ---------- */
+function names(){
+  const a=$('#nm1').value.trim()||'ראשון', b=$('#nm2').value.trim()||'שני';
+  $$('.nm1').forEach(e=>e.textContent=a); $$('.nm2').forEach(e=>e.textContent=b);
+  $$('.kw').forEach(s=>{ const keep=Math.max(0,s.selectedIndex);
+    s.innerHTML=`<option></option><option></option><option>שניהם</option>`;
+    s.options[0].textContent=a; s.options[1].textContent=b; s.selectedIndex=keep; });
+}
+
+/* ---------- שמירה וטעינה ---------- */
+function collect(){
+  const f={};
+  $$('[data-f]').forEach(e=>{
+    f[e.dataset.f]=e.classList.contains('seg')?(($('button.on',e)||{}).dataset||{}).v||'':e.value;
+  });
+  return {f,
+    kids:$$('#kids .kgrid').map(r=>({n:$('.kn',r).value,a:$('.ka',r).value,g:$('.kg',r).value,w:$('.kw',r).selectedIndex})),
+    goals:{1:$$('[data-goals="1"] input').map(i=>i.value),2:$$('[data-goals="2"] input').map(i=>i.value)}};
+}
+let timer;
+function save(){
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+    try{ localStorage.setItem(KEY,JSON.stringify(collect())); $('#saved').textContent='נשמר במכשיר'; }
+    catch(e){ $('#saved').textContent='לא הצלחתי לשמור. ייצאי ל-PDF'; }
+  },300);
+}
+function apply(s){
+  $$('[data-f]').forEach(e=>{
+    const v=s.f[e.dataset.f]; if(v===undefined) return;
+    if(e.classList.contains('seg')) $$('button',e).forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+    else e.value=v;
+  });
+  app.classList.toggle('solo',s.f.mode==='solo');
+  $('#kids').innerHTML='';
+  (s.kids&&s.kids.length?s.kids:[]).forEach(kidRow); while($('#kids').children.length<4) kidRow();
+  [1,2].forEach(k=>{ $(`[data-goals="${k}"] .goalrows`).innerHTML='';
+    const g=(s.goals&&s.goals[k])||[]; g.forEach(v=>goalRow(k,v)); while($(`[data-goals="${k}"] .goalrows`).children.length<3) goalRow(k); });
+  names(); grow();
+}
+function grow(){ $$('textarea').forEach(t=>{ t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+2,t.classList.contains('x')?0:120)+'px'; }); }
+
+/* ---------- אירועים ---------- */
+document.addEventListener('input',e=>{
+  if(e.target.id==='nm1'||e.target.id==='nm2') names();
+  if(e.target.tagName==='TEXTAREA') grow();
+  save();
+});
+document.addEventListener('change',save);
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g) $('#p'+g.dataset.go).scrollIntoView({behavior:'smooth'});
+  const s=e.target.closest('.seg button');
+  if(s){
+    const on=s.classList.contains('on')&&s.parentElement.id!=='mode';   // לחיצה נוספת מבטלת בחירה
+    $$('button',s.parentElement).forEach(x=>x.classList.remove('on')); if(!on) s.classList.add('on');
+    if(s.parentElement.id==='mode') app.classList.toggle('solo',s.dataset.v==='solo');
+    save();
+  }
+  const ag=e.target.closest('[data-addgoal]'); if(ag){ goalRow(ag.dataset.addgoal); save(); }
+});
+$('#addKid').onclick=()=>{ kidRow(); save(); };
+$('#pdf').onclick=()=>{ grow(); print(); };
+$('#newMeeting').onclick=()=>{
+  if(confirm('להתחיל פגישה חדשה? הפגישה הנוכחית תימחק מהמכשיר. אם צריך אותה, קודם ייצאי ל-PDF.')){
+    localStorage.removeItem(KEY); location.reload();
+  }
+};
+window.addEventListener('beforeprint',grow);
+
+function markNav(){
+  let cur=1; $$('.page').forEach((p,i)=>{ if(p.getBoundingClientRect().top<140) cur=i+1; });
+  $$('#tabs button').forEach((b,i)=>b.classList.toggle('on',i+1==cur));
+}
+addEventListener('scroll',markNav);
+
+/* ---------- התחלה ---------- */
+let saved=null; try{ saved=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+if(saved) apply(saved);
+else{ apply({f:{mode:'couple',date:new Date().toISOString().slice(0,10)}}); }
+markNav();
+</script>
+</body>
+</html>
