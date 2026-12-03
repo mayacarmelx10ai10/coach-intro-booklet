@@ -132,6 +132,8 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
   <div class="qcard"><div class="qhead"><span class="qn"><i class="ri-edit-2-fill" style="font-size:20px"></i></span><b>סיכום המפגש על ידי המאמן</b></div>
     <div class="qbody one"><textarea data-f="coach" style="min-height:160px"></textarea></div></div>
   <button class="bigbtn noprint" id="pdf"><i class="ri-file-pdf-2-fill"></i>ייצוא ל-PDF</button>
+  <button class="bigbtn ghost noprint" id="gdoc"><i class="ri-file-copy-2-fill"></i>העתקה ל-Google Doc</button>
+  <p class="sub noprint" id="gdocMsg" style="margin:8px 4px 0;font-size:15px">מעתיקה את כל החוברת. פותחים מסמך חדש ב-Google Docs ומדביקים (Ctrl+V).</p>
   <button class="bigbtn ghost noprint" id="newMeeting"><i class="ri-add-circle-fill"></i>פגישה חדשה</button>
 </div>
 
@@ -164,9 +166,10 @@ $('#details').innerHTML=person(1)+`<div class="only2">${person(2)}</div>`;
 
 const who=(k,f)=>`<div><div class="who"><span class="n">${k}</span><span class="nm${k}"></span></div><textarea data-f="${f}_${k}"></textarea></div>`;
 const qcard=(n,q,f)=>`<div class="qcard"><div class="qhead"><span class="qn">${n}</span><b>${q}</b></div><div class="qbody">${who(1,f)}<div class="only2 ans2">${who(2,f)}</div></div></div>`;
-$('#bgQs').innerHTML=['ספרו לי על עצמכם.','מה מביא אתכם לכאן היום?','ספרו לי על ההתנהלות הכלכלית שלכם.','מה תרצו להשיג בעוד 5, 10, 15 שנה?','האם הייתם עושים משהו אחרת בדיעבד?']
-  .map((q,i)=>qcard(i+1,q,'bg'+(i+1))).join('');
-$('#sumQs').innerHTML=['איך היה לכם המפגש?','מה למדתם על עצמכם?'].map((q,i)=>qcard(i+1,q,'sum'+(i+1))).join('');
+const BGQ=['ספרו לי על עצמכם.','מה מביא אתכם לכאן היום?','ספרו לי על ההתנהלות הכלכלית שלכם.','מה תרצו להשיג בעוד 5, 10, 15 שנה?','האם הייתם עושים משהו אחרת בדיעבד?'];
+const SUMQ=['איך היה לכם המפגש?','מה למדתם על עצמכם?'];
+$('#bgQs').innerHTML=BGQ.map((q,i)=>qcard(i+1,q,'bg'+(i+1))).join('');
+$('#sumQs').innerHTML=SUMQ.map((q,i)=>qcard(i+1,q,'sum'+(i+1))).join('');
 
 const head=(n,html)=>`<div class="qhead"><span class="qn">${n}</span><b>${html}</b></div>`;
 const goalCard=k=>`<div class="qcard" data-goals="${k}">${head(k,`המטרות של <span class="nm${k}"></span> מהתהליך`)}
@@ -269,6 +272,48 @@ function markNav(){
   $$('#tabs button').forEach((b,i)=>b.classList.toggle('on',i+1==cur));
 }
 addEventListener('scroll',markNav);
+
+/* ---------- העתקה ל-Google Doc ---------- */
+const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+function docHtml(){
+  const s=collect(), f=s.f, solo=f.mode==='solo', gone=!solo&&f.here2==='לא';
+  const n1=f.nm1||'ראשון/ה', n2=f.nm2||'שני/ה', ppl=solo?[1]:[1,2], ans=gone?[1]:ppl;
+  const nm=k=>k==1?n1:n2, d=k=>f.date?f.date.split('-').reverse().join('.'):'';
+  const T='border="1" cellpadding="6" style="width:100%;border-collapse:collapse"';
+  const row=(l,fn)=>`<tr><td>${l}</td>${ppl.map(k=>`<td>${esc(fn(k))}</td>`).join('')}</tr>`;
+  const p=(k,x)=>f['p'+k+'_'+x];
+  let h=`<html dir="rtl" lang="he"><body dir="rtl"><h1 dir="rtl">פגישת היכרות</h1><p dir="rtl">תאריך: ${esc(d())}</p>`;
+  h+=`<h2 dir="rtl">פרטים אישיים</h2><table dir="rtl" ${T}><tr><td></td>${ppl.map(k=>`<td><b>${esc(nm(k))}${k==2?' ('+esc(f.rel||'בן/בת זוג')+')':''}</b></td>`).join('')}</tr>`
+   +row('שם משפחה',k=>p(k,'last'))+row('גיל / תאריך לידה',k=>p(k,'age'))+row('טלפון',k=>p(k,'tel'))+row('מייל',k=>p(k,'mail'))
+   +row('כתובת מגורים',k=>p(k,'addr'))+row('תעסוקה',k=>p(k,'job'))+row('שם המעסיק / העסק',k=>p(k,'emp'))+row('תחום העיסוק',k=>p(k,'field'))
+   +row('דירה',k=>p(k,'home'))+row('הערות על הדירה',k=>p(k,'homenote'))+row('מצב משפחתי',k=>p(k,'fam'))+row('הערות על מצב משפחתי',k=>p(k,'famnote'))+'</table>';
+  const kids=s.kids.filter(x=>x.n||x.a||x.g);
+  h+=`<h3 dir="rtl">ילדים</h3>`;
+  if(kids.length) h+=`<table dir="rtl" ${T}><tr><td><b>שם</b></td><td><b>גיל</b></td><td><b>בן / בת</b></td>${solo?'':'<td><b>של מי</b></td>'}</tr>`
+    +kids.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.a)}</td><td>${esc(x.g)}</td>${solo?'':`<td>${esc([n1,n2,'שניהם'][x.w]||'')}</td>`}</tr>`).join('')+'</table>';
+  if(f.kidsnote) h+=`<p dir="rtl">הערות על הילדים: ${esc(f.kidsnote)}</p>`;
+  const qs=(title,list,key)=>`<h2 dir="rtl">${title}</h2>`+list.map((q,i)=>`<h3 dir="rtl">${i+1}. ${esc(q)}</h3>`
+    +ans.map(k=>`<p dir="rtl"><b>${solo?'':esc(nm(k))+': '}</b>${esc(f[key+(i+1)+'_'+k])}</p>`).join('')).join('');
+  h+=qs('רקע',BGQ,'bg');
+  h+='<h2 dir="rtl">מטרות וציפיות</h2>';
+  ans.forEach(k=>{ const g=s.goals[k].filter(Boolean);
+    h+=`<h3 dir="rtl">המטרות של ${esc(nm(k))} מהתהליך</h3>`+(g.length?`<ol dir="rtl">${g.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p dir="rtl"> </p>'); });
+  ans.forEach(k=>{ h+=`<h3 dir="rtl">הציפיות של ${esc(nm(k))} מהתהליך</h3><p dir="rtl">${esc(f['exp_'+k])}</p>`; });
+  h+=qs('סיכום המפגש',SUMQ,'sum').replace('</h2>','</h2>');
+  h+=`<h3 dir="rtl">סיכום המפגש על ידי המאמן</h3><p dir="rtl">${esc(f.coach)}</p></body></html>`;
+  return h;
+}
+$('#gdoc').onclick=async()=>{
+  const msg=$('#gdocMsg'), html=docHtml();
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([html.replace(/<[^>]+>/g,' ')],{type:'text/plain'})})]);
+    msg.textContent='הועתק. עכשיו פותחים מסמך חדש ב-Google Docs ומדביקים (Ctrl+V).';
+  }catch(e){
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/msword'}));
+    a.download='פגישת היכרות.doc'; document.body.appendChild(a); a.click(); a.remove();
+    msg.textContent='ההעתקה נחסמה בדפדפן, אז ירד קובץ Word. פותחים אותו, או מעלים ל-Google Drive.';
+  }
+};
 
 /* ---------- התחלה ---------- */
 let saved=null; try{ saved=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
