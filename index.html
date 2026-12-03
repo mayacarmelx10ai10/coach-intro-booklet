@@ -70,7 +70,8 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 .btnrow{align-items:start}
 .btnrow .bigbtn{margin-top:0}
-.bcol .hint{margin:10px 6px 0}
+.bcol .hint{margin:8px 6px 0;font-size:13px;line-height:1.4}
+.tinylink{background:none;border:0;padding:0;font-size:14px;color:var(--mute);text-decoration:underline;cursor:pointer}
 .hint{margin:10px 4px 0;font-size:16px;color:var(--mute)}
 .bigbtn.danger{background:none;border:0;color:var(--mute);font-weight:400;font-size:16px;margin-top:26px;padding:10px;text-decoration:underline}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
@@ -110,7 +111,7 @@ input.filled,textarea.filled,.seg.filled{background:#F6FBF8;border-color:#7CC596
 <div class="page" id="p1">
 <section>
   <h1>פגישת היכרות</h1>
-  <p class="sub">חוברת למאמן · <span class="save" id="saved">נשמר במכשיר</span></p>
+  <p class="sub">חוברת למאמן · <span class="save" id="saved">נשמר במכשיר</span> · <button class="tinylink noprint" id="newMeeting">פגישה חדשה</button></p>
   <div class="modebox">
     <span class="lb">מי בפגישה?</span>
     <div class="seg" id="mode" data-f="mode"><button data-v="solo">לבד</button><button data-v="couple" class="on">זוג</button></div>
@@ -162,7 +163,6 @@ input.filled,textarea.filled,.seg.filled{background:#F6FBF8;border-color:#7CC596
     <div class="bcol"><button class="bigbtn" id="gdoc"><i class="ri-file-copy-2-fill"></i>העתקה למסמך <bdi>Google Docs</bdi></button>
       <p class="hint" id="gdocMsg">לוחצים על "העתקה למסמך", פותחים מסמך חדש ב<bdi>Google Docs</bdi>, ומדביקים.</p></div>
   </div>
-  <button class="bigbtn ghost danger noprint" id="newMeeting">פגישה חדשה</button>
 </div>
 
 </div>
