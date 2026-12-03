@@ -65,10 +65,30 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
 .rec button{border:0;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700;background:#fff;color:var(--ink)}
 .save{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
 .save::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.qbody .addbtn,#kidsSec .addbtn{background:var(--sand-2);color:var(--ink);border:1px solid var(--hair)}
+.qbody .addbtn:hover,#kidsSec .addbtn:hover{background:var(--sand)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.btnrow .bigbtn{margin-top:0}
+.hint{margin:10px 4px 0;font-size:16px;color:var(--mute)}
+.bigbtn.danger{background:none;border:0;color:var(--mute);font-weight:400;font-size:16px;margin-top:26px;padding:10px;text-decoration:underline}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.act{background:#fff;border-radius:24px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.act .at{display:flex;align-items:center;gap:10px;font-size:20px}
+.act .at i{width:40px;height:40px;border-radius:12px;background:var(--sand);display:grid;place-items:center;font-size:22px}
+.act p{margin:0;font-size:17px}
+.act small{color:var(--mute);font-size:15px;line-height:1.4}
+.act .addbtn{margin-top:4px}
+.newm{margin-top:26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:15px}
+.linkbtn{background:none;border:1px solid var(--hair);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;color:#B3392F;cursor:pointer}
+.recbtn{display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--ink);border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;margin:0}
+.codebox{width:100%;max-width:300px}.codebox label{color:#fff;opacity:.8}
+.recmsg{width:100%;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;font-size:16px}
+.recmsg.err{background:#7A2A24}
+input.filled,textarea.filled,.seg.filled{background:#F6FBF8;border-color:#7CC596}
 .kgrid{display:grid;grid-template-columns:1.4fr .6fr .8fr 1.1fr;gap:8px;margin-top:8px}
 .solo .kgrid{grid-template-columns:1.4fr .6fr .8fr}
 .kgrid.kh{font-size:15px;color:var(--mute);margin-top:0}
-@media(max-width:560px){.names,.grid,.qbody{grid-template-columns:1fr}}
+@media(max-width:560px){.names,.grid,.qbody,.acts,.btnrow{grid-template-columns:1fr}}
 @media print{
   @page{margin:14mm}
   body{padding-top:0;background:#fff}
@@ -108,8 +128,12 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
 
 <div class="rec noprint">
   <div class="ic"><i class="ri-mic-fill"></i></div>
-  <div class="tx"><b>העלאת הקלטה</b><span>בקרוב: מעלים הקלטה וה-AI ממלא את החוברת, ואת מאשרת.</span></div>
-  <button disabled style="opacity:.5;cursor:default">בקרוב</button>
+  <div class="tx"><b>מילוי מהקלטה</b><span>מעלים הקלטה של הפגישה, וה-AI ממלא את החוברת. השדות שמולאו מסומנים בירוק, ואת עוברת עליהם.</span></div>
+  <label class="recbtn" for="recFile"><i class="ri-upload-2-fill"></i>העלאת הקלטה</label>
+  <input type="file" id="recFile" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.ogg,.webm" hidden>
+  <label class="consent"><input type="checkbox" id="recOk">הלקוחות אישרו הקלטה ושליחתה לניתוח (ההקלטה נשלחת לשירות Google ונמחקת מיד אחרי הניתוח)</label>
+  <div class="codebox"><label for="recCode">קוד גישה</label><input id="recCode" type="password" autocomplete="off" placeholder="הקוד שקיבלת"></div>
+  <div id="recMsg" class="recmsg" hidden></div>
 </div>
 
 <div id="details"></div>
@@ -131,10 +155,12 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
 <div class="page" id="p4"><h2 class="ph">סיכום המפגש</h2><div id="sumQs"></div>
   <div class="qcard"><div class="qhead"><span class="qn"><i class="ri-edit-2-fill" style="font-size:20px"></i></span><b>סיכום המפגש על ידי המאמן</b></div>
     <div class="qbody one"><textarea data-f="coach" style="min-height:160px"></textarea></div></div>
-  <button class="bigbtn noprint" id="pdf"><i class="ri-file-pdf-2-fill"></i>ייצוא ל-PDF</button>
-  <button class="bigbtn ghost noprint" id="gdoc"><i class="ri-file-copy-2-fill"></i>העתקה ל-Google Doc</button>
-  <p class="sub noprint" id="gdocMsg" style="margin:8px 4px 0;font-size:15px">מעתיקה את כל החוברת. פותחים מסמך חדש ב-Google Docs ומדביקים (Ctrl+V).</p>
-  <button class="bigbtn ghost noprint" id="newMeeting"><i class="ri-add-circle-fill"></i>פגישה חדשה</button>
+  <div class="btnrow noprint">
+    <button class="bigbtn" id="pdf"><i class="ri-file-pdf-2-fill"></i>שמירה כקובץ <bdi>PDF</bdi></button>
+    <button class="bigbtn" id="gdoc"><i class="ri-file-copy-2-fill"></i>העתקה למסמך <bdi>Google Docs</bdi></button>
+  </div>
+  <p class="hint noprint" id="gdocMsg" hidden></p>
+  <button class="bigbtn ghost danger noprint" id="newMeeting">פגישה חדשה</button>
 </div>
 
 </div>
@@ -242,6 +268,7 @@ function grow(){ $$('textarea').forEach(t=>{ t.style.height='auto'; t.style.heig
 document.addEventListener('input',e=>{
   if(e.target.id==='nm1'||e.target.id==='nm2') names();
   if(e.target.tagName==='TEXTAREA') grow();
+  e.target.classList.remove('filled');
   save();
 });
 document.addEventListener('change',save);
@@ -249,6 +276,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g) $('#p'+g.dataset.go).scrollIntoView({behavior:'smooth'});
   const s=e.target.closest('.seg button');
   if(s){
+    s.parentElement.classList.remove('filled');
     const id=s.parentElement.id, fixed=id==='mode'||id==='here2';
     const on=s.classList.contains('on')&&!fixed;   // לחיצה נוספת מבטלת בחירה (חוץ משני הבוררים העליונים)
     $$('button',s.parentElement).forEach(x=>x.classList.remove('on')); if(!on) s.classList.add('on');
@@ -272,6 +300,64 @@ function markNav(){
   $$('#tabs button').forEach((b,i)=>b.classList.toggle('on',i+1==cur));
 }
 addEventListener('scroll',markNav);
+
+/* ---------- מילוי מהקלטה ---------- */
+const FN_URL='https://fdaixsvbzxwaqyjbaopy.supabase.co/functions/v1/transcribe-meeting';
+const SKIP=new Set(['mode','here2','nm1','nm2','rel','date','coach']);
+function recMsg(t,err){ const m=$('#recMsg'); m.hidden=!t; m.textContent=t||''; m.classList.toggle('err',!!err); }
+function mark(e){ e.classList.add('filled'); }
+function applyAI(d){
+  const solo=app.classList.contains('solo'), gone=app.classList.contains('absent2');
+  let n=0;
+  $$('[data-f]').forEach(e=>{
+    const k=e.dataset.f, v=d[k];
+    if(SKIP.has(k)||typeof v!=='string'||!v.trim()) return;
+    if(solo&&/_2$|^p2_/.test(k)) return;
+    if(gone&&/^(bg|sum|exp)\w*_2$/.test(k)) return;
+    if(e.classList.contains('seg')){
+      if($('button.on',e)) return;
+      const b=$$('button',e).find(x=>x.dataset.v===v.trim()); if(!b) return;
+      b.classList.add('on'); mark(e); n++;
+    }else if(!e.value.trim()){ e.value=v.trim(); mark(e); n++; }
+  });
+  (Array.isArray(d.kids)?d.kids:[]).forEach(x=>{
+    if(!x||(!x.n&&!x.a)) return;
+    let r=$$('#kids .kgrid').find(r=>!$('.kn',r).value&&!$('.ka',r).value&&!$('.kg',r).value);
+    if(!r){ kidRow(); r=$$('#kids .kgrid').pop(); }
+    $('.kn',r).value=x.n||''; $('.ka',r).value=x.a||''; $('.kg',r).value=x.g==='בן'||x.g==='בת'?x.g:'';
+    $('.kw',r).selectedIndex=[0,1,2].includes(+x.w)?+x.w:0;
+    $$('input,select',r).forEach(mark); n++;
+  });
+  [1,2].forEach(k=>{
+    if(k==2&&(solo||gone)) return;
+    (Array.isArray(d['goals_'+k])?d['goals_'+k]:[]).filter(g=>typeof g==='string'&&g.trim()).forEach(g=>{
+      let i=$$(`[data-goals="${k}"] input`).find(i=>!i.value.trim());
+      if(!i){ goalRow(k); i=$$(`[data-goals="${k}"] input`).pop(); }
+      i.value=g.trim(); mark(i); n++;
+    });
+  });
+  names(); grow(); save();
+  return n;
+}
+$('#recCode').value=(()=>{ try{ return localStorage.getItem(KEY+'-code')||''; }catch(e){ return ''; } })();
+$('#recFile').onchange=async ev=>{
+  const file=ev.target.files[0]; ev.target.value=''; if(!file) return;
+  if(!$('#recOk').checked) return recMsg('קודם מסמנים שהלקוחות אישרו הקלטה.',1);
+  const code=$('#recCode').value.trim(); if(!code) return recMsg('חסר קוד גישה.',1);
+  try{ localStorage.setItem(KEY+'-code',code); }catch(e){}
+  const f=collect().f, meta={n1:f.nm1||'',n2:f.nm2||'',solo:f.mode==='solo',gone:f.here2==='לא'};
+  recMsg(`מעלה ומנתחת את "${file.name}" (${(file.size/1048576).toFixed(1)} MB). זה יכול לקחת כמה דקות, לא לסגור את הדף.`);
+  try{
+    const r=await fetch(FN_URL,{method:'POST',headers:{'x-access-code':code,'content-type':file.type||'audio/mpeg','x-meta':encodeURIComponent(JSON.stringify(meta))},body:file});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){
+      const m={bad_code:'קוד הגישה שגוי.',not_configured:'השירות עוד לא הוגדר (חסר מפתח).',too_big:'הקובץ גדול מדי.',ai_failed:'הניתוח נכשל. נסי שוב, או קובץ קטן יותר.'};
+      return recMsg(m[j.error]||'משהו השתבש (שגיאה '+r.status+'). נסי שוב.',1);
+    }
+    const n=applyAI(j.data||{});
+    recMsg(n?`הושלם. מולאו ${n} שדות, מסומנים בירוק. עברי עליהם ותקני. מה שלא נאמר בהקלטה נשאר ריק.`:'הניתוח הסתיים, אבל לא נמצא מידע למלא.');
+  }catch(e){ recMsg('לא הצלחתי להתחבר. בדקי חיבור לאינטרנט ונסי שוב.',1); }
+};
 
 /* ---------- העתקה ל-Google Doc ---------- */
 const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
@@ -307,11 +393,11 @@ $('#gdoc').onclick=async()=>{
   const msg=$('#gdocMsg'), html=docHtml();
   try{
     await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([html.replace(/<[^>]+>/g,' ')],{type:'text/plain'})})]);
-    msg.textContent='הועתק. עכשיו פותחים מסמך חדש ב-Google Docs ומדביקים (Ctrl+V).';
+    msg.hidden=false; msg.innerHTML='✔ הועתק. עכשיו פותחים מסמך חדש ב<bdi>Google Docs</bdi> ומדביקים.';
   }catch(e){
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/msword'}));
     a.download='פגישת היכרות.doc'; document.body.appendChild(a); a.click(); a.remove();
-    msg.textContent='ההעתקה נחסמה בדפדפן, אז ירד קובץ Word. פותחים אותו, או מעלים ל-Google Drive.';
+    msg.hidden=false; msg.textContent='ההעתקה נחסמה בדפדפן, אז ירד קובץ Word. פותחים אותו, או מעלים אותו לדרייב.';
   }
 };
 
