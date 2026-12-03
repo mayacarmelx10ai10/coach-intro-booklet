@@ -159,7 +159,7 @@ input.filled,textarea.filled,.seg.filled{background:#F6FBF8;border-color:#7CC596
     <button class="bigbtn" id="pdf"><i class="ri-file-pdf-2-fill"></i>שמירה כקובץ <bdi>PDF</bdi></button>
     <button class="bigbtn" id="gdoc"><i class="ri-file-copy-2-fill"></i>העתקה למסמך <bdi>Google Docs</bdi></button>
   </div>
-  <p class="hint noprint" id="gdocMsg" hidden></p>
+  <p class="hint noprint" id="gdocMsg">להעברה ל<bdi>Google Docs</bdi>: לוחצים על "העתקה למסמך", פותחים מסמך חדש ב<bdi>Google Docs</bdi>, ומדביקים (<bdi>Ctrl+V</bdi>, ב-Mac <bdi>⌘V</bdi>).</p>
   <button class="bigbtn ghost danger noprint" id="newMeeting">פגישה חדשה</button>
 </div>
 
@@ -393,7 +393,7 @@ $('#gdoc').onclick=async()=>{
   const msg=$('#gdocMsg'), html=docHtml();
   try{
     await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([html.replace(/<[^>]+>/g,' ')],{type:'text/plain'})})]);
-    msg.hidden=false; msg.innerHTML='✔ הועתק. עכשיו פותחים מסמך חדש ב<bdi>Google Docs</bdi> ומדביקים.';
+    msg.hidden=false; msg.innerHTML='✔ הועתק. עכשיו פותחים מסמך חדש ב<bdi>Google Docs</bdi> ומדביקים (<bdi>Ctrl+V</bdi>, ב-Mac <bdi>⌘V</bdi>).';
   }catch(e){
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/msword'}));
     a.download='פגישת היכרות.doc'; document.body.appendChild(a); a.click(); a.remove();
