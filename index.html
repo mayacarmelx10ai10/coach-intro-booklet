@@ -39,6 +39,8 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
 .modebox .lb{margin:0;font-weight:700;color:var(--ink)}
 .names{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
 .solo .only2{display:none!important}
+.absent2 .ans2{display:none!important}
+.absent2 .qbody{grid-template-columns:1fr}
 .addbtn{background:var(--ink);border:0;border-radius:999px;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center;padding:9px 18px 9px 14px;margin-top:12px}
 .addbtn i{font-size:22px}
 .bigbtn{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;margin-top:22px;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700;background:var(--ink);color:#fff;cursor:pointer}
@@ -90,6 +92,10 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
   <div class="modebox">
     <span class="lb">מי בפגישה?</span>
     <div class="seg" id="mode" data-f="mode"><button data-v="solo">לבד</button><button data-v="couple" class="on">זוג</button></div>
+  </div>
+  <div class="modebox only2" style="margin-top:12px">
+    <span class="lb">בן/בת הזוג נוכח/ת בפגישה?</span>
+    <div class="seg" id="here2" data-f="here2"><button data-v="כן" class="on">כן</button><button data-v="לא">לא</button></div>
   </div>
   <div class="names">
     <div><label>שם ראשון</label><input id="nm1" data-f="nm1"></div>
@@ -157,7 +163,7 @@ const person=k=>`<section class="psec p${k}">
 $('#details').innerHTML=person(1)+`<div class="only2">${person(2)}</div>`;
 
 const who=(k,f)=>`<div><div class="who"><span class="n">${k}</span><span class="nm${k}"></span></div><textarea data-f="${f}_${k}"></textarea></div>`;
-const qcard=(n,q,f)=>`<div class="qcard"><div class="qhead"><span class="qn">${n}</span><b>${q}</b></div><div class="qbody">${who(1,f)}<div class="only2">${who(2,f)}</div></div></div>`;
+const qcard=(n,q,f)=>`<div class="qcard"><div class="qhead"><span class="qn">${n}</span><b>${q}</b></div><div class="qbody">${who(1,f)}<div class="only2 ans2">${who(2,f)}</div></div></div>`;
 $('#bgQs').innerHTML=['ספרו לי על עצמכם.','מה מביא אתכם לכאן היום?','ספרו לי על ההתנהלות הכלכלית שלכם.','מה תרצו להשיג בעוד 5, 10, 15 שנה?','האם הייתם עושים משהו אחרת בדיעבד?']
   .map((q,i)=>qcard(i+1,q,'bg'+(i+1))).join('');
 $('#sumQs').innerHTML=['איך היה לכם המפגש?','מה למדתם על עצמכם?'].map((q,i)=>qcard(i+1,q,'sum'+(i+1))).join('');
@@ -165,9 +171,9 @@ $('#sumQs').innerHTML=['איך היה לכם המפגש?','מה למדתם על 
 const head=(n,html)=>`<div class="qhead"><span class="qn">${n}</span><b>${html}</b></div>`;
 const goalCard=k=>`<div class="qcard" data-goals="${k}">${head(k,`המטרות של <span class="nm${k}"></span> מהתהליך`)}
   <div class="qbody one"><div class="goalrows"></div><div><button class="addbtn noprint" data-addgoal="${k}" style="margin-top:0"><i class="ri-add-circle-fill"></i>הוספת מטרה</button></div></div></div>`;
-$('#goals').innerHTML=goalCard(1)+`<div class="only2">${goalCard(2)}</div>`;
+$('#goals').innerHTML=goalCard(1)+`<div class="only2 ans2">${goalCard(2)}</div>`;
 const expCard=k=>`<div class="qcard">${head(k,`הציפיות של <span class="nm${k}"></span> מהתהליך`)}<div class="qbody one"><textarea data-f="exp_${k}"></textarea></div></div>`;
-$('#expect').innerHTML=expCard(1)+`<div class="only2">${expCard(2)}</div>`;
+$('#expect').innerHTML=expCard(1)+`<div class="only2 ans2">${expCard(2)}</div>`;
 
 /* ---------- שורות דינמיות ---------- */
 function goalRow(k,v){
@@ -220,6 +226,7 @@ function apply(s){
     else e.value=v;
   });
   app.classList.toggle('solo',s.f.mode==='solo');
+  app.classList.toggle('absent2',s.f.here2==='לא');
   $('#kids').innerHTML='';
   (s.kids&&s.kids.length?s.kids:[]).forEach(kidRow); while($('#kids').children.length<4) kidRow();
   [1,2].forEach(k=>{ $(`[data-goals="${k}"] .goalrows`).innerHTML='';
@@ -239,9 +246,11 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g) $('#p'+g.dataset.go).scrollIntoView({behavior:'smooth'});
   const s=e.target.closest('.seg button');
   if(s){
-    const on=s.classList.contains('on')&&s.parentElement.id!=='mode';   // לחיצה נוספת מבטלת בחירה
+    const id=s.parentElement.id, fixed=id==='mode'||id==='here2';
+    const on=s.classList.contains('on')&&!fixed;   // לחיצה נוספת מבטלת בחירה (חוץ משני הבוררים העליונים)
     $$('button',s.parentElement).forEach(x=>x.classList.remove('on')); if(!on) s.classList.add('on');
-    if(s.parentElement.id==='mode') app.classList.toggle('solo',s.dataset.v==='solo');
+    if(id==='mode') app.classList.toggle('solo',s.dataset.v==='solo');
+    if(id==='here2') app.classList.toggle('absent2',s.dataset.v==='לא');
     save();
   }
   const ag=e.target.closest('[data-addgoal]'); if(ag){ goalRow(ag.dataset.addgoal); save(); }
