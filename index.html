@@ -68,7 +68,9 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
 .qbody .addbtn,#kidsSec .addbtn{background:var(--sand-2);color:var(--ink);border:1px solid var(--hair)}
 .qbody .addbtn:hover,#kidsSec .addbtn:hover{background:var(--sand)}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.btnrow{align-items:start}
 .btnrow .bigbtn{margin-top:0}
+.bcol .hint{margin:10px 6px 0}
 .hint{margin:10px 4px 0;font-size:16px;color:var(--mute)}
 .bigbtn.danger{background:none;border:0;color:var(--mute);font-weight:400;font-size:16px;margin-top:26px;padding:10px;text-decoration:underline}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
@@ -157,9 +159,9 @@ input.filled,textarea.filled,.seg.filled{background:#F6FBF8;border-color:#7CC596
     <div class="qbody one"><textarea data-f="coach" style="min-height:160px"></textarea></div></div>
   <div class="btnrow noprint">
     <button class="bigbtn" id="pdf"><i class="ri-file-pdf-2-fill"></i>שמירה כקובץ <bdi>PDF</bdi></button>
-    <button class="bigbtn" id="gdoc"><i class="ri-file-copy-2-fill"></i>העתקה למסמך <bdi>Google Docs</bdi></button>
+    <div class="bcol"><button class="bigbtn" id="gdoc"><i class="ri-file-copy-2-fill"></i>העתקה למסמך <bdi>Google Docs</bdi></button>
+      <p class="hint" id="gdocMsg">לוחצים על "העתקה למסמך", פותחים מסמך חדש ב<bdi>Google Docs</bdi>, ומדביקים.</p></div>
   </div>
-  <p class="hint noprint" id="gdocMsg">להעברה ל<bdi>Google Docs</bdi>: לוחצים על "העתקה למסמך", פותחים מסמך חדש ב<bdi>Google Docs</bdi>, ומדביקים (<bdi>Ctrl+V</bdi>, ב-Mac <bdi>⌘V</bdi>).</p>
   <button class="bigbtn ghost danger noprint" id="newMeeting">פגישה חדשה</button>
 </div>
 
@@ -393,7 +395,7 @@ $('#gdoc').onclick=async()=>{
   const msg=$('#gdocMsg'), html=docHtml();
   try{
     await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([html.replace(/<[^>]+>/g,' ')],{type:'text/plain'})})]);
-    msg.hidden=false; msg.innerHTML='✔ הועתק. עכשיו פותחים מסמך חדש ב<bdi>Google Docs</bdi> ומדביקים (<bdi>Ctrl+V</bdi>, ב-Mac <bdi>⌘V</bdi>).';
+    msg.hidden=false; msg.innerHTML='✔ הועתק. עכשיו פותחים מסמך חדש ב<bdi>Google Docs</bdi> ומדביקים.';
   }catch(e){
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/msword'}));
     a.download='פגישת היכרות.doc'; document.body.appendChild(a); a.click(); a.remove();
