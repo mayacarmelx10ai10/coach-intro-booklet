@@ -88,6 +88,7 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
 .recmsg{width:100%;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;font-size:16px}
 .recmsg.err{background:#7A2A24}
 input.filled,textarea.filled,.seg.filled{background:#F6FBF8;border-color:#7CC596}
+.n,.qn,nav button b{display:none!important}
 .kgrid{display:grid;grid-template-columns:1.4fr .6fr .8fr 1.1fr;gap:8px;margin-top:8px}
 .solo .kgrid{grid-template-columns:1.4fr .6fr .8fr}
 .kgrid.kh{font-size:15px;color:var(--mute);margin-top:0}
@@ -380,7 +381,7 @@ function docHtml(){
   if(kids.length) h+=`<table dir="rtl" ${T}><tr><td><b>שם</b></td><td><b>גיל</b></td><td><b>בן / בת</b></td>${solo?'':'<td><b>של מי</b></td>'}</tr>`
     +kids.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.a)}</td><td>${esc(x.g)}</td>${solo?'':`<td>${esc([n1,n2,'שניהם'][x.w]||'')}</td>`}</tr>`).join('')+'</table>';
   if(f.kidsnote) h+=`<p dir="rtl">הערות על הילדים: ${esc(f.kidsnote)}</p>`;
-  const qs=(title,list,key)=>`<h2 dir="rtl">${title}</h2>`+list.map((q,i)=>`<h3 dir="rtl">${i+1}. ${esc(q)}</h3>`
+  const qs=(title,list,key)=>`<h2 dir="rtl">${title}</h2>`+list.map((q,i)=>`<h3 dir="rtl">${esc(q)}</h3>`
     +ans.map(k=>`<p dir="rtl"><b>${solo?'':esc(nm(k))+': '}</b>${esc(f[key+(i+1)+'_'+k])}</p>`).join('')).join('');
   h+=qs('רקע',BGQ,'bg');
   h+='<h2 dir="rtl">מטרות וציפיות</h2>';
