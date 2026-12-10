@@ -433,7 +433,7 @@ function getToken(){
       callback:r=>{ if(r.error||!r.access_token) return rej(new Error(r.error||'token')); gToken=r.access_token; gTokenExp=Date.now()+(r.expires_in||3600)*1000; res(gToken); },
       error_callback:e=>rej(new Error((e&&e.type)||'popup'))
     });
-    tokenClient.requestAccessToken({prompt:gToken?'':'select_account'});
+    tokenClient.requestAccessToken({prompt:''});
   });
 }
 async function uploadDoc(html,name){
