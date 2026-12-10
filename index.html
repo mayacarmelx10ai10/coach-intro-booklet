@@ -73,9 +73,8 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
 .bcol .hint{margin:8px 6px 0;font-size:13px;line-height:1.4}
 .tinylink{background:none;border:0;padding:0;font-size:14px;color:var(--mute);text-decoration:underline;cursor:pointer}
 .hint{margin:10px 4px 0;font-size:16px;color:var(--mute)}
-.hint.done{background:#E6F4EA;border:2px solid var(--green);border-radius:18px;padding:14px 16px;color:var(--ink);font-size:17px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.hint.done b{font-size:19px;color:#1B6B3A}
-.hint.done a.open{display:inline-flex;gap:6px;align-items:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:8px 18px}
+.hint.done{background:#F1F8F3;border:1px solid #BFE0C9;border-radius:14px;padding:10px 14px;color:var(--ink);font-size:16px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.hint.done a.open{color:#1B6B3A;font-size:15px;text-decoration:underline;font-weight:400}
 .hint.done small{font-size:14px;color:var(--mute)}
 .bigbtn.danger{background:none;border:0;color:var(--mute);font-weight:400;font-size:16px;margin-top:26px;padding:10px;text-decoration:underline}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
@@ -466,8 +465,7 @@ $('#gdoc').onclick=async()=>{
   try{
     const url=await uploadDoc(html,name);
     msg.className='hint done'; msg.textContent='';
-    const t=document.createElement('b'); t.textContent='✔ המסמך נוצר ב-Google Docs'; msg.appendChild(t);
-    const n=document.createElement('span'); n.textContent=name; msg.appendChild(n);
+    const n=document.createElement('span'); n.textContent='✔ '+name; msg.appendChild(n);
     const a=document.createElement('a'); a.className='open'; a.href=url; a.target='_blank'; a.rel='noopener'; a.textContent='פתיחת המסמך'; msg.appendChild(a);
     const sm=document.createElement('small'); sm.textContent='נשמר בדרייב שלך. לחיצה נוספת תיצור עותק חדש.'; msg.appendChild(sm);
     msg.scrollIntoView({block:'nearest',behavior:'smooth'});
