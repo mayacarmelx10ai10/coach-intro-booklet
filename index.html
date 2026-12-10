@@ -130,7 +130,7 @@ input.filled,textarea.filled,.seg.filled{background:#F6FBF8;border-color:#7CC596
   <div class="field"><label>תאריך הפגישה</label><input data-f="date" type="date" style="max-width:220px"></div>
 </section>
 
-<div class="rec noprint">
+<div class="rec noprint" id="recBox" style="display:none">
   <div class="ic"><i class="ri-mic-fill"></i></div>
   <div class="tx"><b>מילוי מהקלטה</b><span>מעלים הקלטה של הפגישה, וה-AI ממלא את החוברת. השדות שמולאו מסומנים בירוק, ואת עוברת עליהם.</span></div>
   <label class="recbtn" for="recFile"><i class="ri-upload-2-fill"></i>העלאת הקלטה</label>
@@ -159,9 +159,11 @@ input.filled,textarea.filled,.seg.filled{background:#F6FBF8;border-color:#7CC596
 <div class="page" id="p4"><h2 class="ph">סיכום המפגש</h2><div id="sumQs"></div>
   <div class="qcard"><div class="qhead"><span class="qn"><i class="ri-edit-2-fill" style="font-size:20px"></i></span><b>סיכום המפגש על ידי המאמן</b></div>
     <div class="qbody one"><textarea data-f="coach" style="min-height:160px"></textarea></div></div>
+  <div class="qcard"><div class="qhead"><span class="qn"><i class="ri-chat-heart-fill" style="font-size:20px"></i></span><b>פידבק למאמנת</b></div>
+    <div class="qbody one"><textarea data-f="feedback" style="min-height:120px"></textarea></div></div>
   <div class="btnrow noprint">
     <button class="bigbtn" id="pdf"><i class="ri-file-pdf-2-fill"></i>שמירה כקובץ <bdi>PDF</bdi></button>
-    <div class="bcol"><button class="bigbtn" id="gdoc"><i class="ri-file-copy-2-fill"></i>העתקה למסמך <bdi>Google Docs</bdi></button>
+    <div class="bcol"><button class="bigbtn" id="gdoc"><i class="ri-file-copy-2-fill"></i><span id="gdocTxt">העתקה למסמך</span> <bdi>Google Docs</bdi></button>
       <p class="hint" id="gdocMsg">לוחצים על "העתקה למסמך", פותחים מסמך חדש ב<bdi>Google Docs</bdi>, ומדביקים.</p></div>
   </div>
 </div>
@@ -290,7 +292,7 @@ document.addEventListener('click',e=>{
   const ag=e.target.closest('[data-addgoal]'); if(ag){ goalRow(ag.dataset.addgoal); save(); }
 });
 $('#addKid').onclick=()=>{ kidRow(); save(); };
-$('#pdf').onclick=()=>{ grow(); print(); };
+$('#pdf').onclick=()=>{ grow(); const old=document.title; document.title=docName(); addEventListener('afterprint',()=>{ document.title=old; },{once:true}); print(); };
 $('#newMeeting').onclick=()=>{
   if(confirm('להתחיל פגישה חדשה? הפגישה הנוכחית תימחק מהמכשיר. אם צריך אותה, קודם ייצאי ל-PDF.')){
     localStorage.removeItem(KEY); location.reload();
@@ -306,7 +308,7 @@ addEventListener('scroll',markNav);
 
 /* ---------- מילוי מהקלטה ---------- */
 const FN_URL='https://fdaixsvbzxwaqyjbaopy.supabase.co/functions/v1/transcribe-meeting';
-const SKIP=new Set(['mode','here2','nm1','nm2','rel','date','coach']);
+const SKIP=new Set(['mode','here2','nm1','nm2','rel','date','coach','feedback']);
 function recMsg(t,err){ const m=$('#recMsg'); m.hidden=!t; m.textContent=t||''; m.classList.toggle('err',!!err); }
 function mark(e){ e.classList.add('filled'); }
 function applyAI(d){
@@ -364,6 +366,13 @@ $('#recFile').onchange=async ev=>{
 
 /* ---------- העתקה ל-Google Doc ---------- */
 const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+const fullName=f=>{
+  const solo=f.mode==='solo', gone=!solo&&f.here2==='לא', a=(f.nm1||'').trim(), b=(f.nm2||'').trim();
+  const both=!solo&&!gone&&a&&b, names=both?`${a} ו${b}`:(a||b);
+  const l1=(f.p1_last||'').trim(), l2=(f.p2_last||'').trim(), last=l1&&(!both||!l2||l1===l2)?l1:'';
+  return [names,last].filter(Boolean).join(' ');
+};
+const docName=()=>{ const f=collect().f; return ['פגישת היכרות',fullName(f),f.date?f.date.split('-').reverse().join('.'):''].filter(Boolean).join(' - '); };
 function docHtml(){
   const s=collect(), f=s.f, solo=f.mode==='solo', gone=!solo&&f.here2==='לא';
   const n1=f.nm1||'ראשון/ה', n2=f.nm2||'שני/ה', ppl=solo?[1]:[1,2], ans=gone?[1]:ppl;
@@ -371,7 +380,7 @@ function docHtml(){
   const T='border="1" cellpadding="6" style="width:100%;border-collapse:collapse"';
   const row=(l,fn)=>`<tr><td>${l}</td>${ppl.map(k=>`<td>${esc(fn(k))}</td>`).join('')}</tr>`;
   const p=(k,x)=>f['p'+k+'_'+x];
-  let h=`<html dir="rtl" lang="he"><body dir="rtl"><h1 dir="rtl">פגישת היכרות</h1><p dir="rtl">תאריך: ${esc(d())}</p>`;
+  let h=`<html dir="rtl" lang="he"><body dir="rtl"><h1 dir="rtl">${esc(docName())}</h1><p dir="rtl">תאריך: ${esc(d())}</p>`;
   h+=`<h2 dir="rtl">פרטים אישיים</h2><table dir="rtl" ${T}><tr><td></td>${ppl.map(k=>`<td><b>${esc(nm(k))}${k==2?' ('+esc(f.rel||'בן/בת זוג')+')':''}</b></td>`).join('')}</tr>`
    +row('שם משפחה',k=>p(k,'last'))+row('גיל / תאריך לידה',k=>p(k,'age'))+row('טלפון',k=>p(k,'tel'))+row('מייל',k=>p(k,'mail'))
    +row('כתובת מגורים',k=>p(k,'addr'))+row('תעסוקה',k=>p(k,'job'))+row('שם המעסיק / העסק',k=>p(k,'emp'))+row('תחום העיסוק',k=>p(k,'field'))
@@ -389,20 +398,77 @@ function docHtml(){
     h+=`<h3 dir="rtl">המטרות של ${esc(nm(k))} מהתהליך</h3>`+(g.length?`<ol dir="rtl">${g.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p dir="rtl"> </p>'); });
   ans.forEach(k=>{ h+=`<h3 dir="rtl">הציפיות של ${esc(nm(k))} מהתהליך</h3><p dir="rtl">${esc(f['exp_'+k])}</p>`; });
   h+=qs('סיכום המפגש',SUMQ,'sum').replace('</h2>','</h2>');
-  h+=`<h3 dir="rtl">סיכום המפגש על ידי המאמן</h3><p dir="rtl">${esc(f.coach)}</p></body></html>`;
+  h+=`<h3 dir="rtl">סיכום המפגש על ידי המאמן</h3><p dir="rtl">${esc(f.coach)}</p>`;
+  if(f.feedback) h+=`<h3 dir="rtl">פידבק למאמנת</h3><p dir="rtl">${esc(f.feedback)}</p>`;
+  h+='</body></html>';
   return h;
 }
-$('#gdoc').onclick=async()=>{
-  const msg=$('#gdocMsg'), html=docHtml();
+function legacyCopy(html){
+  const box=document.createElement('div'); box.contentEditable='true'; box.dir='rtl';
+  box.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;overflow:hidden';
+  box.innerHTML=html.replace(/^[\s\S]*?<body[^>]*>/i,'').replace(/<\/body>[\s\S]*$/i,'');
+  document.body.appendChild(box);
+  const r=document.createRange(); r.selectNodeContents(box); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  sel.removeAllRanges(); box.remove(); return ok;
+}
+
+/* ---------- יצירת מסמך Google Docs בדרייב של המשתמשת ---------- */
+/* Client ID של Google (לא סוד). ריק = הכפתור רק מעתיק ללוח. */
+const GOOGLE_CLIENT_ID='710796074467-cf02pqplj7huu5994uq4ir7r6a24omd1.apps.googleusercontent.com';
+const SCOPE='https://www.googleapis.com/auth/drive.file';
+let tokenClient=null, gToken=null, gTokenExp=0;
+function gisReady(){ return !!(window.google&&google.accounts&&google.accounts.oauth2); }
+if(GOOGLE_CLIENT_ID){
+  const sc=document.createElement('script'); sc.src='https://accounts.google.com/gsi/client'; sc.async=true; document.head.appendChild(sc);
+  $('#gdocTxt').textContent='יצירת מסמך';
+  $('#gdocMsg').innerHTML='לוחצים על "יצירת מסמך", נכנסים לחשבון <bdi>Google</bdi> שלך, והמסמך נוצר בדרייב שלך.';
+}
+function getToken(){
+  return new Promise((res,rej)=>{
+    if(gToken&&Date.now()<gTokenExp-60000) return res(gToken);
+    if(!gisReady()) return rej(new Error('gis'));
+    tokenClient=google.accounts.oauth2.initTokenClient({
+      client_id:GOOGLE_CLIENT_ID, scope:SCOPE,
+      callback:r=>{ if(r.error||!r.access_token) return rej(new Error(r.error||'token')); gToken=r.access_token; gTokenExp=Date.now()+(r.expires_in||3600)*1000; res(gToken); },
+      error_callback:e=>rej(new Error((e&&e.type)||'popup'))
+    });
+    tokenClient.requestAccessToken({prompt:gToken?'':'select_account'});
+  });
+}
+async function uploadDoc(html,name){
+  const token=await getToken();
+  const b='b'+Date.now(), meta={name,mimeType:'application/vnd.google-apps.document'};
+  const body='--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)
+    +'\r\n--'+b+'\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n'+html+'\r\n--'+b+'--';
+  const r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink',
+    {method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'multipart/related; boundary='+b},body});
+  if(r.status===401||r.status===403){ gToken=null; throw new Error('auth'); }
+  const j=await r.json(); if(!j.id) throw new Error('drive');
+  return j.webViewLink||('https://docs.google.com/document/d/'+j.id+'/edit');
+}
+async function copyFallback(html,name,msg){
   try{
     await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([html.replace(/<[^>]+>/g,' ')],{type:'text/plain'})})]);
-    msg.hidden=false; msg.innerHTML='✔ הועתק. עכשיו פותחים מסמך חדש ב<bdi>Google Docs</bdi> ומדביקים.';
   }catch(e){
-    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/msword'}));
-    a.download='פגישת היכרות.doc'; document.body.appendChild(a); a.click(); a.remove();
-    msg.hidden=false; msg.textContent='ההעתקה נחסמה בדפדפן, אז ירד קובץ Word. פותחים אותו, או מעלים אותו לדרייב.';
+    if(!legacyCopy(html)){ msg.hidden=false; msg.textContent='לא הצלחתי ליצור את המסמך ב-Google Docs. אפשר לשמור כ-PDF.'; return; }
+  }
+  msg.hidden=false; msg.innerHTML='✔ הועתק. עכשיו פותחים מסמך חדש ב<bdi>Google Docs</bdi> ומדביקים. שם מוצע למסמך: <b></b>'; $('b',msg).textContent=name;
+}
+$('#gdoc').onclick=async()=>{
+  const msg=$('#gdocMsg'), html=docHtml(), name=docName();
+  if(!GOOGLE_CLIENT_ID){ await copyFallback(html,name,msg); return; }
+  msg.hidden=false; msg.textContent='יוצרת מסמך...';
+  try{
+    const url=await uploadDoc(html,name);
+    msg.textContent='✔ המסמך נוצר בדרייב שלך: '; const a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; a.textContent=name; msg.appendChild(a);
+    window.open(url,'_blank','noopener');
+  }catch(e){
+    await copyFallback(html,name,msg);
+    msg.append(' (היצירה בדרייב לא הצליחה: '+(/^popup/.test(e.message)?'החלון נסגר או נחסם':e.message==='auth'?'אין הרשאה':'שגיאה')+')');
   }
 };
+if(location.hash==='#ai') $('#recBox').style.display='';
 
 /* ---------- התחלה ---------- */
 let saved=null; try{ saved=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
