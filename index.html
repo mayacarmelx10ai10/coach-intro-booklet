@@ -446,9 +446,20 @@ async function uploadDoc(html,name){
     +'\r\n--'+b+'\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n'+html+'\r\n--'+b+'--';
   const r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink',
     {method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'multipart/related; boundary='+b},body});
-  if(r.status===401||r.status===403){ gToken=null; throw new Error('auth'); }
-  const j=await r.json(); if(!j.id) throw new Error('drive');
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.id){ gToken=null; throw new Error('drive:'+r.status+':'+((j.error&&(j.error.message||j.error.status))||'')); }
   return j.webViewLink||('https://docs.google.com/document/d/'+j.id+'/edit');
+}
+function errText(e){
+  const m=String(e&&e.message||'');
+  if(m==='popup_closed') return 'חלון הכניסה נסגר לפני שהסתיים';
+  if(m==='popup_failed_to_open') return 'הדפדפן חסם את חלון הכניסה. צריך לאפשר חלונות קופצים לאתר';
+  if(m==='access_denied') return 'הכניסה לא אושרה. ייתכן שהחשבון שנבחר אינו ברשימת משתמשי הבדיקה, או שדחית את ההרשאה';
+  if(/^drive:/.test(m)){
+    if(/has not been used|disabled|accessNotConfigured/i.test(m)) return 'Google Drive API לא מופעל בפרויקט. צריך ללחוץ Enable ב-Google Cloud';
+    return 'שגיאת Drive: '+m.slice(6);
+  }
+  return 'שגיאה: '+m;
 }
 async function copyFallback(html,name,msg){
   try{
@@ -472,7 +483,7 @@ $('#gdoc').onclick=async()=>{
     window.open(url,'_blank','noopener');
   }catch(e){
     await copyFallback(html,name,msg);
-    msg.append(' (היצירה בדרייב לא הצליחה: '+(/^popup/.test(e.message)?'החלון נסגר או נחסם':e.message==='auth'?'אין הרשאה':'שגיאה')+')');
+    msg.append(' ('+errText(e)+')');
   }
 };
 if(location.hash==='#ai') $('#recBox').style.display='';
