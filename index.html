@@ -72,8 +72,8 @@ textarea{min-height:120px;resize:vertical;overflow:hidden}
 .btnrow .bigbtn{margin-top:0}
 .bcol .hint{margin:8px 6px 0;font-size:13px;line-height:1.4}
 .headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.newbtn{display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 18px 8px 14px;font-size:16px;font-weight:700;cursor:pointer}
-.newbtn i{font-size:22px}
+.newbtn{display:inline-flex;gap:6px;align-items:center;background:var(--sand-2);color:var(--ink);border:1px solid var(--hair);border-radius:999px;padding:7px 14px 7px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.newbtn i{font-size:18px}
 .newbtn:hover{background:var(--sand-2)}
 .tinylink{background:none;border:0;padding:0;font-size:14px;color:var(--mute);text-decoration:underline;cursor:pointer}
 .hint{margin:10px 4px 0;font-size:16px;color:var(--mute)}
@@ -120,7 +120,7 @@ input.filled,textarea.filled,.seg.filled{background:#F6FBF8;border-color:#7CC596
 <section>
   <div class="headrow"><h1>פגישת היכרות</h1>
     <button class="newbtn noprint" id="newMeeting"><i class="ri-add-circle-line"></i>פגישה חדשה</button></div>
-  <p class="sub">חוברת למאמן · <span class="save" id="saved">נשמר במכשיר</span></p>
+  <p class="sub">חוברת למאמן · <span class="save" id="saved">נשמר אוטומטית בדפדפן הזה</span></p>
   <div class="modebox">
     <span class="lb">מי בפגישה?</span>
     <div class="seg" id="mode" data-f="mode"><button data-v="solo">יחיד</button><button data-v="couple" class="on">זוג</button></div>
@@ -257,7 +257,7 @@ let timer;
 function save(){
   clearTimeout(timer);
   timer=setTimeout(()=>{
-    try{ localStorage.setItem(KEY,JSON.stringify(collect())); $('#saved').textContent='נשמר במכשיר'; }
+    try{ localStorage.setItem(KEY,JSON.stringify(collect())); $('#saved').textContent='נשמר אוטומטית בדפדפן הזה'; }
     catch(e){ $('#saved').textContent='לא הצלחתי לשמור. ייצאי ל-PDF'; }
   },300);
 }
